@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "home-assistant-presence"
+version = "0.1.0"
+description = "Private-by-default presence evaluation and communication route proposals"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+
+[project.urls]
+Repository = "https://github.com/agent-skills-exchange/home-assistant-presence"
+
+[project.scripts]
+ha-presence = "ha_presence.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ha_presence*"]

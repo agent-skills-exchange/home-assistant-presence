@@ -1,0 +1,7 @@
+include SKILL.md README.md LICENSE CONTRIBUTING.md THREAT-MODEL.md SETUP.md EXCHANGE.md
+include dependencies.json requirements-dev.txt requirements-ci.txt
+include .github/workflows/tests.yml
+recursive-include examples *.json
+recursive-include scripts *.py
+recursive-include tests *.py
+global-exclude *.py[cod]
