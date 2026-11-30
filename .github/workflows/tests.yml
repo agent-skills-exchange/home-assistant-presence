@@ -36,7 +36,8 @@ jobs:
         with:
           python-version: '3.14'
       - name: Provision hash-locked development validators
-        run: python -m pip install --only-binary=:all: --require-hashes -r requirements-ci.txt
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-ci.txt
       - name: Validate against pinned Exchange schema
         env:
           PYTHONDONTWRITEBYTECODE: '1'
