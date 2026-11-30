@@ -116,16 +116,19 @@ that deadline is bound into the exact send gate payload. If omitted, it defaults
 conservatively to route expiry. A correlated reply is still untrusted input even
 when it says "yes" to a protected-approval notice.
 
-## Remaining before release
+## Publication and live setup are separate
 
-Live HA source qualification and authority integration; secure webhook host
-integration; real-installation acceptance tests;
-independent required review and publication-content checks. No live HA, account,
-secret, message, subscription or publication access is implied by this candidate.
-Original work is GPL-3.0-or-later; see LICENSE. Repository review/admission must
-be completed before public release.
+Public package integration requires our own recorded source review, passing CI,
+exact-source static inspection and publication-content checks. This is not an
+independent security review. Original work is GPL-3.0-or-later; see LICENSE.
+
+Before any live use, the installation owner must separately authorise and qualify
+the HA sources, credentials, authority integration and real-installation tests.
+Reply handling also needs a secure authorised receiver. None of those steps,
+bot setup, messages, subscriptions or protected-action execution is activated
+by publishing or installing this package.
 See THREAT-MODEL.md for trust boundaries and SETUP.md for the staged setup.
 The user has selected Agent Skills Exchange as the destination. EXCHANGE.md
 records its separate-repository format, pinned schema and remaining
-review/publication requirements. The public development branch contains a
-reviewable candidate, not an accepted release or activated installation.
+review/publication requirements. A development branch is a reviewable candidate,
+not an accepted release. Source integration is not installation activation.

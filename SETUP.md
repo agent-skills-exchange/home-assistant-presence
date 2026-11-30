@@ -36,9 +36,11 @@
    denial for missing, expired, replayed, revoked and action-substituted proof.
    This package does not implement that verifier, nor can its fixture tests prove
    the external executor enforces it. Telegram reply text is never a signature.
-9. Run installation-specific acceptance checks and required independent review.
-   Settle license/repository and inspect exact release contents/history for private
-   data before separately approved publication. No publication has happened here.
+9. Run installation-specific acceptance checks and the owner's required security
+   review. Public package integration uses the maintainers' recorded source review
+   and CI, not an independent assessment of a private deployment. Inspect exact
+   contents/history for private data before any separately approved publication;
+   never publish an installation's credentials, mappings or contact destinations.
 
 Removing or disabling the adapter must leave protected actions pending, not reduce
 their approval requirements. Stop subscriptions or sends through their actual host

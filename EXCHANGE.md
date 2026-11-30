@@ -36,13 +36,13 @@ claimed. Requalify exact candidate bytes after material changes.
 - Original contributions now use GPL-3.0-or-later under the signed delivery scope;
   LICENSE contains the complete GPL v3 text copied from the pinned Exchange source.
   No third-party runtime source is vendored in this candidate.
-- Complete native review admission for the separate repository, then apply its
-  contribution, signing and review/publication requirements. An organisation URL
-  alone does not authorise repository creation, push or release. The task's
-  separately verified delivery scope does not waive unresolved service admission.
+- Apply this separate repository's contribution, signing and review/publication
+  requirements. An organisation URL alone does not authorise repository creation,
+  push or release. Preloop is not this project's current review route.
 - Run static SkillSpector on isolated exact bytes and retain scanner/policy/
   candidate bindings. Do not call that independent review or live permission.
-- Complete genuine required independent review and CI for the release candidate.
+- Record our own source review and pass actual CI for the exact integration
+  candidate/current base. This is not an independent security review.
 - Publish the skill and any pinned catalogue reference only under the applicable
   approval. No placeholder revision, digest or successful review may be invented.
 

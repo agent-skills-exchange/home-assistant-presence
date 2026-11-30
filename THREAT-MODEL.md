@@ -30,4 +30,5 @@ The public package intentionally does not embed a particular user's root identit
 
 No camera/microphone capture, location history query, entity discovery, message
 account inspection, ambient monitoring, public endpoint or automatic polling is
-implemented. No live deployment has been tested. Independent review is outstanding.
+implemented. No live deployment has been tested. Public package integration uses
+our own recorded source review and CI; no independent security review is claimed.

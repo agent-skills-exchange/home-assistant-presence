@@ -28,9 +28,18 @@ An authored workflow is not evidence that hosted CI has passed.
 Before Exchange admission, validate dependencies.json against the exact pinned
 Exchange dependency schema, inspect isolated exact package bytes with static
 SkillSpector and retain actual candidate/scanner/policy identities and findings.
-Missing, failed, incomplete or blocking inspection denies activation. Static
-inspection is not independent code review or permission to execute. Retain the
-required risk-appropriate independent review and real CI before release.
+Missing, failed or partial required static work, or unresolved blocking findings,
+denies publication. Optional semantic/meta analyzers are disabled by the static
+policy; their absence can leave the report-wide completeness flag false. Retain
+that limitation, scope exclusions and all finding dispositions; do not fabricate
+completeness or suppress findings to pass.
+
+This repository uses our own recorded source review and passing CI for public
+package integration, not Preloop or an independent review claim. Bind the review
+and actual CI results to the candidate and current base; resolve blocking defects
+before merging. Static inspection is neither independent review nor permission
+to execute. Installation-specific security and authority requirements remain
+separate and cannot be waived by this repository's review process.
 
 Original contributions use the approved GPL-3.0-or-later licence; the full GPL v3
 text is in LICENSE. Preserve any future third-party licences and
