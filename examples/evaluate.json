@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {"key": "phone_fixture", "kind": "person_linked", "independence_group": "phone", "max_age_seconds": 180, "dwell_seconds": 30}
+  ],
+  "observations": [
+    {"source": "phone_fixture", "state": "away", "observed_at": "2026-11-30T12:00:00Z", "stable_since": "2026-11-30T11:59:00Z"}
+  ],
+  "now": "2026-11-30T12:00:10Z",
+  "policy_revision": "synthetic-example"
+}

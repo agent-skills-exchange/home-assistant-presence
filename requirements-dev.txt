@@ -1,0 +1,9 @@
+# Candidate validation/build environment; no third-party runtime imports.
+# Install only under the installation owner's separate provisioning permission.
+setuptools==84.1.0
+jsonschema==4.19.2
+attrs==25.4.0
+jsonschema-specifications==2023.12.1
+referencing==0.36.2
+rpds-py==0.27.1
+typing-extensions==4.15.0

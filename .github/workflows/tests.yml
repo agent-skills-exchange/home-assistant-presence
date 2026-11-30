@@ -1,0 +1,48 @@
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    # Retain the demonstrated sibling job envelope for this sub-second suite.
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, Node 24
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Standard-library-only unit tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m unittest discover -s tests -q
+  package:
+    runs-on: ubuntu-24.04
+    # Same working sibling envelope; only seven locked wheels, no source builds.
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, Node 24
+        with:
+          python-version: '3.14'
+      - name: Provision hash-locked development validators
+        run: python -m pip install --only-binary=:all: --require-hashes -r requirements-ci.txt
+      - name: Validate against pinned Exchange schema
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          curl --fail --silent --show-error --max-time 30 --output "$RUNNER_TEMP/dependencies-v1.json" https://raw.githubusercontent.com/agent-skills-exchange/briar-harness/aa66fa090f2b743249b91d5787adeacfa4d665cf/src/agent_skills_exchange/schemas/dependencies-v1.json
+          python scripts/validate_exchange.py --schema "$RUNNER_TEMP/dependencies-v1.json"
+          python -m unittest discover -s tests -p test_exchange.py -q
+      - name: Build with the provisioned backend, without further downloads
+        run: python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/wheels" .

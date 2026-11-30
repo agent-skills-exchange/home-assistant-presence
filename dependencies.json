@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "features": ["offline-evaluation", "ha-presence", "telegram-notices", "telegram-replies", "development", "github-ci"],
+  "platforms": [
+    {
+      "id": "linux", "os": "linux", "distribution": "Any Linux with CPython 3.11+ and SQLite support",
+      "version": {"scheme": "none", "constraint": ""},
+      "architectures": ["x86_64", "aarch64"],
+      "applies_to": ["offline-evaluation", "ha-presence", "telegram-notices", "telegram-replies", "development"],
+      "support": {"status": "declared", "evidence": []}
+    },
+    {
+      "id": "github-ubuntu", "os": "linux", "distribution": "GitHub-hosted ubuntu-24.04 runner with CPython 3.11/3.14; tooling job CPython 3.14 only",
+      "version": {"scheme": "exact", "constraint": "24.04"}, "architectures": ["x86_64"],
+      "applies_to": ["github-ci"], "support": {"status": "declared", "evidence": []}
+    }
+  ],
+  "hosts": [],
+  "software": [
+    {
+      "id": "python", "kind": "runtime", "version": {"scheme": "pep440", "constraint": ">=3.11"},
+      "required": true, "applies_to": ["offline-evaluation", "ha-presence", "telegram-notices", "telegram-replies", "development", "github-ci"],
+      "platforms": ["linux", "github-ubuntu"],
+      "installation": {"method": "preinstalled", "package": "CPython standard library, including sqlite3 and ssl", "source": "https://www.python.org/downloads/", "instructions": "SETUP.md"}
+    },
+    {
+      "id": "setuptools", "kind": "tool", "version": {"scheme": "exact", "constraint": "84.1.0"},
+      "required": true, "applies_to": ["development", "github-ci"], "platforms": ["linux", "github-ubuntu"],
+      "installation": {"method": "package-manager", "package": "setuptools (build backend; source-only runtime use does not need it)", "source": "https://pypi.org/project/setuptools/84.1.0/", "instructions": "CONTRIBUTING.md"}
+    },
+    {
+      "id": "jsonschema", "kind": "tool", "version": {"scheme": "exact", "constraint": "4.19.2"},
+      "required": true, "applies_to": ["development", "github-ci"], "platforms": ["linux", "github-ubuntu"],
+      "installation": {"method": "package-manager", "package": "jsonschema and pinned transitive requirements-dev.txt dependencies; not a runtime import", "source": "https://pypi.org/project/jsonschema/4.19.2/", "instructions": "CONTRIBUTING.md"}
+    },
+    {
+      "id": "tls-trust-store", "kind": "os-package", "version": {"scheme": "system", "constraint": "Operator-provisioned trusted CA certificates"},
+      "required": true, "applies_to": ["ha-presence", "telegram-notices", "github-ci"], "platforms": ["linux", "github-ubuntu"],
+      "installation": {"method": "preinstalled", "package": "CPython/platform TLS trust store", "source": "https://docs.python.org/3/library/ssl.html", "instructions": "SETUP.md"}
+    },
+    {
+      "id": "pip", "kind": "tool", "version": {"scheme": "system", "constraint": "Python-provisioned pip supporting wheel-only hash-checked requirements and no-build-isolation"},
+      "required": true, "applies_to": ["development", "github-ci"], "platforms": ["linux", "github-ubuntu"],
+      "installation": {"method": "preinstalled", "package": "Python environment's pip; not required for source-only offline evaluation", "source": "https://pip.pypa.io/en/stable/", "instructions": "CONTRIBUTING.md"}
+    },
+    {
+      "id": "curl", "kind": "tool", "version": {"scheme": "system", "constraint": "GitHub runner-provided curl with HTTPS and fail/max-time options"},
+      "required": true, "applies_to": ["github-ci"], "platforms": ["github-ubuntu"],
+      "installation": {"method": "preinstalled", "package": "curl downloads only the pinned public Exchange schema; content digest is verified", "source": "https://curl.se/", "instructions": "CONTRIBUTING.md"}
+    },
+    {
+      "id": "github-actions", "kind": "service", "version": {"scheme": "system", "constraint": "Managed GitHub Actions with read-only contents permission and no PR write secrets"},
+      "required": true, "applies_to": ["github-ci"], "platforms": ["github-ubuntu"],
+      "installation": {"method": "manual", "package": "Optional repository CI; hosted image is managed, not claimed bit-for-bit pinned", "source": "https://docs.github.com/en/actions", "instructions": "CONTRIBUTING.md"}
+    },
+    {
+      "id": "checkout-action", "kind": "tool", "version": {"scheme": "exact", "constraint": "d23441a48e516b6c34aea4fa41551a30e30af803"},
+      "required": true, "applies_to": ["github-ci"], "platforms": ["github-ubuntu"],
+      "installation": {"method": "manual", "package": "actions/checkout v6, Node 24, persist-credentials false", "source": "https://github.com/actions/checkout/tree/d23441a48e516b6c34aea4fa41551a30e30af803", "instructions": "CONTRIBUTING.md"}
+    },
+    {
+      "id": "setup-python-action", "kind": "tool", "version": {"scheme": "exact", "constraint": "ece7cb06caefa5fff74198d8649806c4678c61a1"},
+      "required": true, "applies_to": ["github-ci"], "platforms": ["github-ubuntu"],
+      "installation": {"method": "manual", "package": "actions/setup-python v6, Node 24", "source": "https://github.com/actions/setup-python/tree/ece7cb06caefa5fff74198d8649806c4678c61a1", "instructions": "CONTRIBUTING.md"}
+    },
+    {
+      "id": "home-assistant", "kind": "service", "version": {"scheme": "system", "constraint": "Operator-qualified HA REST states API; no live version qualified yet"},
+      "required": true, "applies_to": ["ha-presence"], "platforms": ["linux"],
+      "installation": {"method": "preinstalled", "package": "Existing HA with explicitly permitted presence entities and qualified timestamp semantics", "source": "https://developers.home-assistant.io/docs/api/rest/", "instructions": "SETUP.md"}
+    },
+    {
+      "id": "telegram-bot-api", "kind": "service", "version": {"scheme": "system", "constraint": "Operator-qualified sendMessage and webhook Update contracts; not live-tested"},
+      "required": true, "applies_to": ["telegram-notices", "telegram-replies"], "platforms": ["linux"],
+      "installation": {"method": "manual", "package": "Separately authorised bot and private chat; never auto-provisioned", "source": "https://core.telegram.org/bots/api", "instructions": "SETUP.md"}
+    },
+    {
+      "id": "webhook-host", "kind": "service", "version": {"scheme": "system", "constraint": "Existing approved HTTPS receiver with authentic secret-header provenance and input limits"},
+      "required": true, "applies_to": ["telegram-replies"], "platforms": ["linux"],
+      "installation": {"method": "manual", "package": "Operator-provided receiver; no server supplied or implicitly deployed", "source": "https://core.telegram.org/bots/api", "instructions": "SETUP.md"}
+    },
+    {
+      "id": "permission-verifier", "kind": "service", "version": {"scheme": "system", "constraint": "Host-provided live subject/action/resource/lifetime verification; exact contract installation-specific"},
+      "required": true, "applies_to": ["ha-presence", "telegram-notices"], "platforms": ["linux"],
+      "installation": {"method": "manual", "package": "Existing harness permission checks; no hardware key or Briar service required by this package", "source": "https://openid.net/wg/authzen/", "instructions": "SETUP.md"}
+    }
+  ],
+  "skills": [],
+  "network": [
+    {"id": "ha-api", "destination": "https://ha.example.invalid", "purpose": "Placeholder only; bind the privately configured HA HTTPS origin and permitted GET entity paths. No discovery/history/service calls.", "required": true, "applies_to": ["ha-presence"]},
+    {"id": "telegram-api", "destination": "https://api.telegram.org", "purpose": "Fixed-origin sendMessage only; bot token kept private and redirects denied.", "required": true, "applies_to": ["telegram-notices"]},
+    {"id": "telegram-webhook", "destination": "https://webhook.example.invalid", "purpose": "Placeholder for an already approved inbound HTTPS receiver. No new public endpoint, bot subscription or webhook registration is automatically created.", "required": true, "applies_to": ["telegram-replies"]},
+    {"id": "ci-package-index", "destination": "https://pypi.org", "purpose": "Optional CI downloads only the seven version/hash-locked tooling wheels from requirements-ci.txt; no source builds.", "required": true, "applies_to": ["github-ci"]},
+    {"id": "ci-package-files", "destination": "https://files.pythonhosted.org", "purpose": "Binary artifacts for the hash-locked CI tooling requirements.", "required": true, "applies_to": ["github-ci"]},
+    {"id": "ci-schema", "destination": "https://raw.githubusercontent.com", "purpose": "Exact briar-harness aa66fa090f2b743249b91d5787adeacfa4d665cf dependency schema; SHA-256 checked independently.", "required": true, "applies_to": ["github-ci"]},
+    {"id": "ci-actions", "destination": "https://github.com", "purpose": "Optional hosted CI checkout and pinned action source; no authorisation or live installation implied.", "required": true, "applies_to": ["github-ci"]}
+  ],
+  "credentials": [
+    {"id": "ha-token", "purpose": "Read only explicitly permitted entities via the local boundary; credential may have broader HA privileges", "permissions": ["Installation-qualified HA API access; local adapter enforces entity allowlist"], "provisioning": "SETUP.md", "required": true, "applies_to": ["ha-presence"]},
+    {"id": "telegram-bot-token", "purpose": "Authenticate separately authorised bot notices", "permissions": ["Bot API credential kept behind fixed sendMessage transport and exact-payload gate"], "provisioning": "SETUP.md", "required": true, "applies_to": ["telegram-notices"]},
+    {"id": "telegram-webhook-secret", "purpose": "Authenticate incoming updates before sender/request/replay checks", "permissions": ["Compare actual receiver secret header; never treat as user/action identity proof"], "provisioning": "SETUP.md", "required": true, "applies_to": ["telegram-replies"]},
+    {"id": "host-workload-authority", "purpose": "Host-managed task/resource/operation/lifetime permission; never inferred from presence or a reply", "permissions": ["Explicitly provisioned bounded HA read or Telegram notice scope, with expiry/revocation verification"], "provisioning": "SETUP.md", "required": true, "applies_to": ["ha-presence", "telegram-notices"]},
+    {"id": "ci-read-token", "purpose": "Platform-issued ephemeral checkout token for optional repository CI only", "permissions": ["contents:read; checkout does not persist credentials; no App write credentials or deployment secrets"], "provisioning": "CONTRIBUTING.md", "required": true, "applies_to": ["github-ci"]}
+  ],
+  "lockfiles": [
+    {"path": "requirements-dev.txt", "sha256": "eaa007925c91faed60ebad1f0de47e7c27e79ff7d3c66ae4dea6fe9c895d3d99", "format": "pip exact-version requirements for isolated development and build tooling", "applies_to": ["development"]},
+    {"path": "requirements-ci.txt", "sha256": "6f596fbfccd4a1da45596e0f66c5a0d751b4e9d083138c9ceb4f0aecbce971c4", "format": "pip wheel-hash lock for CPython 3.14 Linux x86_64 CI tooling; unit jobs need no third-party dependencies", "applies_to": ["github-ci"]}
+  ]
+}
